@@ -159,6 +159,9 @@ Esse algoritmo incremental é muito menos propenso à perda de precisão decorre
 
 
 
+Para viabilizar a análise gráfica da variância amostral em larga escala e compará-la com o valor teórico esperado, foi elaborado também um script complementar focado na simulação vetorial com \texttt{numpy}:
+\input{codes/variance-plot-py.tex}
+
 \section{Desvio Padrão}
 Em comparação à variância, o desvio padrão é a medida de dispersão mais empregada, pois compartilha da vantagem de analisar todos os valores, porém retornando à mesma escala original dos dados aferidos. Ele avalia a média das variações ao redor da média geral. O seu valor mínimo é 0, o que denota ausência total de variabilidade. O desvio padrão amostral é expresso pela letra \(s\) e é calculado extraindo-se a raiz quadrada da variância:
 

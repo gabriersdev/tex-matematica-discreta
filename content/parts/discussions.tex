@@ -1,59 +1,32 @@
 \section{Discussão e Análise de Resultados}
 \label{cap:discussao}
 
-Para o valor esperado, elaborou-se uma comparação gráfica para demonstrar como os valores se comportam a partir da Lei dos Grandes Números. O código correspondente foi desenvolvido em Python, visando uma melhor análise de dados. Para isso, foi necessário importar bibliotecas como \texttt{random} (para gerar valores aleatórios), \texttt{matplotlib.pyplot} (para criar gráficos e visualizar dados) e \texttt{numpy} (para cálculos matemáticos e científicos):
+A capacidade de comprovar empiricamente a teoria estatística apresentada ao longo deste trabalho reside nas simulações computacionais estocásticas. Ao executar os scripts elaborados para o cálculo de probabilidade, Teorema de Bayes, Valor Esperado e Variância, obtemos grandes massas de dados gerados de forma randômica, porém, guiados por distribuições teóricas estritas. 
 
-\input{codes/discussion-imports.tex}
+Os experimentos desenvolvidos confirmam as formulações matemáticas propostas: as implementações em Java (para jogos de moeda) e em Python (para diagnósticos bayesianos) demonstraram a robustez da inferência estatística, em que as frequências empíricas de sucesso alinham-se milimetricamente com os valores analíticos, validando tanto os testes elementares de conjuntos independentes quanto a atualização de crenças \textit{a posteriori}. 
 
-Em seguida, foram definidas as variáveis principais para o cálculo, juntamente com a quantidade de iterações a serem realizadas:
+Contudo, para se compreender visualmente a estabilidade desses modelos perante a incerteza probabilística inerente, as simulações gráficas geradas por um milhão de iterações (abordadas nas Seções~\ref{sec:valorEsperado} e \ref{cap:desenvolvimento}) oferecem a evidência final da Lei dos Grandes Números e da dissipação da dispersão, cujas análises detalham-se a seguir.
 
-\input{codes/discussion-vars.tex}
+\subsection{Valor Esperado e a Lei dos Grandes Números}
 
-Assim, segue-se para o script de cálculo matemático, utilizando a fórmula geral, além de gerar uma série de valores aleatórios como entrada para a comparação base:
-
-\input{codes/discussion-expected-value.tex}
-
-Por fim, desenvolveu-se o código para a criação e exibição dos gráficos, utilizando os valores gerados aleatoriamente:
-
-\input{codes/discussion-plot.tex}
-
-Em resumo, a lógica por trás do algoritmo baseia-se na comparação do valor esperado calculado para uma série de elementos (considerando seus respectivos pesos probabilísticos) com o valor médio gerado ao longo de um milhão de iterações. Ao executar o algoritmo na ferramenta Google Colab para visualização gráfica, obtêm-se resultados variados em cada teste:
+Utilizando o script apresentado na Seção~\ref{sec:valorEsperado}, em que um experimento é repetido milhões de vezes sob os mesmos pesos probabilísticos, obtém-se o acompanhamento iterativo da média. Ao executar o algoritmo de Valor Esperado, obtêm-se resultados variados nas iterações iniciais de cada teste:
 
 \begin{figure}[htpb]
     \centering
     \includegraphics[width=0.45\textwidth]{media/valesperado-2.png}
     \includegraphics[width=0.45\textwidth]{media/valesperado-3.png}
-    \caption{Resultados gráficos do Valor Esperado (Exemplos Iniciais)}
+    \caption{Resultados gráficos da convergência do Valor Esperado (Exemplos Iniciais)}
 \end{figure}
 
-Observando atentamente, conclui-se que, embora o valor esperado seja uma constante teórica, a média dos elementos aleatórios (e, consequentemente, sua comparação com o valor esperado) não é determinística, sofrendo oscilações abruptas no início das simulações. Isso ocorre porque, com uma amostra pequena, cada novo valor sorteado exerce um impacto significativo na média geral.
+Observando atentamente o traçado inicial, conclui-se que, embora o Valor Esperado seja uma constante teórica definida, a média empírica dos elementos aleatórios não é determinística a curto prazo, sofrendo oscilações abruptas. Isso ocorre porque, com uma amostra pequena, cada novo valor sorteado, especialmente os extremos numéricos, exerce um impacto extremo no resultado momentâneo da média geral. Se um gestor tomasse decisões avaliando apenas os $10$ primeiros eventos, lidaria com projeções irreais.
 
-Contudo, à medida que mais iterações são realizadas, os gráficos tendem a convergir e as linhas passam a se sobrepor. Isso acontece porque a média amostral tende a se estabilizar em grandes volumes de dados; cada novo valor aleatório gerado perde a força de influenciar significativamente o resultado total da média. A estabilização torna-se bastante perceptível em iterações mais altas no eixo das abscissas. Após esse limiar, as linhas permanecem quase que totalmente sobrepostas, com diferenças cada vez menores e imperceptíveis — uma consequência direta da Lei dos Grandes Números.
+Contudo, à medida que o número de iterações avança ao longo do eixo logarítmico das abscissas, as linhas empíricas tendem a convergir assintoticamente para a linha teórica tracejada (Valor Esperado). Com grandes volumes de dados amostrais, um novo valor aleatório gerado perde matematicamente a força estatística necessária para influenciar substancialmente o montante acumulado. Essa sobreposição quase total entre a média real e a teoria não é uma coincidência, mas sim a manifestação prática e visual da Lei dos Grandes Números, comprovando que resultados estocásticos alinham-se, a longo prazo, com suas proporções matemáticas exatas.
 
-A Lei dos Grandes Números é um teorema fundamental da probabilidade. Ela afirma que a média dos resultados obtidos na realização do mesmo experimento repetidas vezes tende a se aproximar do valor esperado à medida que o número de tentativas cresce. Em outras palavras, quanto maior o tamanho da amostra, mais a média aritmética dos resultados observados convergirá para o valor teórico esperado.
+\subsection{Comportamento da Variância Amostral}
 
-Assim, se a comparação fosse realizada com um número reduzido de iterações (por exemplo, apenas 10 lançamentos), a média amostral observada diferiria de forma substancial do valor esperado na grande maioria dos testes.
+Em complemento à média empírica, a simulação do decaimento da Variância da Média Amostral, cujo código foi desenvolvido e integrado ao final da Seção~\ref{cap:desenvolvimento}, demonstra o fluxo comportamental da dispersão. Abaixo estão representados os quadros comparativos entre a estabilização da média e a redução drástica do erro em três testes randômicos independentes:
 
-
-\section{Simulação Computacional - Variância}
-
-Na demonstração prática da variância, aproveita-se a base do script utilizado para o valor esperado para evidenciar como a variabilidade se comporta em larga escala. O comportamento é novamente visualizado por meio de gráficos, a fim de facilitar a compreensão e a análise.
-
-Para isso, será incluído no código um bloco responsável por calcular e ilustrar graficamente a variância. Inicia-se com o cálculo da variância teórica, que corresponde ao valor analítico predefinido, sem depender das amostras geradas pela simulação:
-
-\input{codes/discussion-variance-theoretical.tex}
-
-Em seguida, implementa-se o cálculo da variância empírica amostral, processando os dados reais gerados ao longo da simulação. A variância empírica atua como uma estimativa para a variância teórica baseada nas observações acumuladas:
-
-\input{codes/discussion-variance-empirical.tex}
-
-Com os resultados estocásticos devidamente calculados, parte-se para a representação gráfica, possibilitando a comparação visual entre a dispersão teórica e a observada:
-
-\input{codes/discussion-variance-plot.tex}
-
-Ao executar as simulações, obtiveram-se diferentes curvas de variância, apresentadas nos gráficos abaixo. Cada caso exibe primeiro a comparação entre a média amostral e o valor esperado (gráficos superiores) e, na sequência, o comportamento correspondente da variância empírica amostral (gráficos inferiores):
-
-\subsection*{Caso 1}
+\subsubsection*{Caso 1}
 \begin{figure}[htpb]
     \centering
     \includegraphics[width=0.7\textwidth]{media/valesperado-4.png}
@@ -65,7 +38,7 @@ Ao executar as simulações, obtiveram-se diferentes curvas de variância, apres
     \caption{Caso 1: Variância da Média Amostral}
 \end{figure}
 
-\subsection*{Caso 2}
+\subsubsection*{Caso 2}
 \begin{figure}[htpb]
     \centering
     \includegraphics[width=0.7\textwidth]{media/valesperado-6.png}
@@ -77,7 +50,7 @@ Ao executar as simulações, obtiveram-se diferentes curvas de variância, apres
     \caption{Caso 2: Variância da Média Amostral}
 \end{figure}
 
-\subsection*{Caso 3}
+\subsubsection*{Caso 3}
 \begin{figure}[htpb]
     \centering
     \includegraphics[width=0.7\textwidth]{media/valesperado-8.png}
@@ -89,7 +62,6 @@ Ao executar as simulações, obtiveram-se diferentes curvas de variância, apres
     \caption{Caso 3: Variância da Média Amostral}
 \end{figure}
 
-%\includegraphics[width=0.7\textwidth]{media/valesperado-10.png}
+Com base nas disposições gráficas, nota-se que a variância amostral da média ($s^2/n$) sofre fortíssimas perturbações no início, espelhando com precisão milimétrica a instabilidade vivenciada nos gráficos da média. No entanto, conforme o número de simulações cresce, a curva de dispersão empírica estabiliza-se e se alinha com a reta teórica que decai vertiginosamente. Diferentemente do Valor Esperado (que se estabiliza em um patamar maior que zero caso os dados o exijam), o limite matemático da variância \textit{da média} sob amostras tendendo ao infinito é o declínio exponencial na incerteza, chegando muito próximo de zero.
 
-Com base nos gráficos, nota-se que a variância amostral também sofre uma forte oscilação inicial, reflexo direto da instabilidade da média nas primeiras iterações. Conforme o número de simulações cresce, a curva da variância empírica estabiliza-se e se aproxima da reta da variância teórica. Diferentemente da média amostral (que converge para a esperança e estaciona num patamar), a variância mede a dispersão \textit{dos dados}, portanto ela converge para a constante da variância da distribuição (no caso da variância da média, esta tenderia a zero). No contexto da nossa simulação, a variabilidade se alinha cada vez mais com o desvio esperado à medida que o tamanho da amostra aumenta, corroborando novamente os princípios da Lei dos Grandes Números.
-
+Essa ilustração ratifica e conclui de forma absoluta o modelo de tomada de decisão, evidenciando que amostragens abrangentes virtualmente "anulam" os perigos e sustos da variabilidade pontual em análise de dados, tornando os sistemas estocásticos estatisticamente previsíveis.
