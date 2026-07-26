@@ -31,7 +31,7 @@ Substituindo a Equação~\ref{eq:lei_probabilidade_total} na formulação origin
 
 Esse processo de atualização é fundamental para análises científicas e tomadas de decisão. O matemático Harold Jeffreys descreveu o Teorema de Bayes como o correspondente na probabilidade ao que o Teorema de Pitágoras representa para a geometria clássica.
 
-Para ilustrar o teorema de maneira intuitiva e evidenciar o seu caráter às vezes contra-intuitivo, considere um cenário de diagnóstico clínico de uma doença rara. Suponha que essa patologia acometa apenas $1\%$ de determinada população, o que nos dá uma probabilidade a priori de ter a doença igual a $P(\text{Doenca}) = 0{,}01$. Um laboratório desenvolveu um teste para detectar a enfermidade, cujo exame apresenta uma sensibilidade (taxa de verdadeiro positivo) de $95\%$, ou seja, $P(\text{Positivo}|\text{Doenca}) = 0{,}95$. No entanto, o teste possui uma taxa de falso positivo de $5\%$, significando que $P(\text{Positivo}|\text{Saudavel}) = 0{,}05$. 
+Para ilustrar o teorema de maneira intuitiva e evidenciar o seu caráter, por vezes, contraintuitivo, considere um cenário de diagnóstico clínico de uma doença rara. Suponha que essa patologia acometa apenas $1\%$ de determinada população, o que nos dá uma probabilidade a priori de ter a doença igual a $P(\text{Doenca}) = 0{,}01$. Um laboratório desenvolveu um teste para detectar a enfermidade, cujo exame apresenta uma sensibilidade (taxa de verdadeiro positivo) de $95\%$, ou seja, $P(\text{Positivo}|\text{Doenca}) = 0{,}95$. No entanto, o teste possui uma taxa de falso positivo de $5\%$, significando que $P(\text{Positivo}|\text{Saudavel}) = 0{,}05$.
 
 Se um paciente escolhido ao acaso nessa população realiza o teste e o resultado é positivo, qual é a probabilidade real de que ele de fato possua a doença? Aplicando o teorema expandido (Equação~\ref{eq:bayes_expandido}), calcula-se primeiramente a probabilidade marginal de obter um resultado positivo:
 \[ P(\text{Positivo}) = P(\text{Positivo}|\text{Doenca})P(\text{Doenca}) + P(\text{Positivo}|\text{Saudavel})P(\text{Saudavel}) \]
@@ -42,7 +42,7 @@ Agora, calcula-se a probabilidade posterior do paciente estar doente dado o test
     \label{eq:exemplo_bayes_calculo}
 \end{equation}
 
-O resultado revela que o indivíduo que obteve o teste positivo tem apenas cerca de $16{,}10\%$ de chance de estar realmente doente. Esse fenômeno decorre do fato de a doença ser extremamente rara na população ($1\%$), fazendo com que a quantidade absoluta de falsos positivos gerados pelo teste seja muito superior à quantidade de verdadeiros positivos.
+O resultado revela que um indivíduo com teste positivo tem apenas cerca de $16{,}10\%$ de chance de estar realmente doente. Esse fenômeno decorre do fato de a doença ser extremamente rara na população ($1\%$), fazendo com que a quantidade absoluta de falsos positivos gerados pelo teste seja consideravelmente superior à quantidade de verdadeiros positivos.
 
 Para validar numericamente esse comportamento, o script em Python a seguir realiza tanto o cálculo analítico exato quanto uma simulação empírica baseada na geração randômica de uma população virtual de indivíduos, comparando os resultados teóricos com os obtidos por simulação:
 
