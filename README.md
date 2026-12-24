@@ -1,8 +1,8 @@
-# Projeto LaTeX — Matemática Discreta
+# Projeto LaTeX - Matemática Discreta
 
 Ambiente LaTeX baseado no template da Sociedade Brasileira de Computação (SBC) com scripts em Node.js para automação de compilação (`latexmk`) e limpeza de arquivos temporários.
 
-Artigo configurado em `content/sbc-template.tex`: **Probabilidade Discreta: Teoria, Teorema de Bayes, Valor Esperado e Variância na Tomada de Decisão** (Área de Informática — IFMG, Campus Sabará).
+Artigo configurado em `content/sbc-template.tex`: **Probabilidade Discreta: Teoria, Teorema de Bayes, Valor Esperado e Variância na Tomada de Decisão** (Área de Informática - IFMG, Campus Sabará).
 
 ---
 
