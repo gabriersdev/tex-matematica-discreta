@@ -1,9 +1,9 @@
 \section{Medidas de Dispersão}
 \label{cap:desenvolvimento}
 
-As medidas de dispersão, ou variabilidade estatística, consistem basicamente em mostrar o quão uma distribuição de valores estão dispersas em relação à média ou ao valor esperado, tendo a possibilidade de haver amostras com valores geralmente mais próximos ou geralmente mais afastados. O fato dos valores serem todos, ou majoritariamente, diferentes entre si muda a forma como se deve lidar com eles ou com a cadeia de valores como um todo. Isso se dá ao fato de que, dentre os diferentes tipos de variabilidade, podem possuir nas amostras comportamentos idênticos, comportamentos meramente semelhantes, ou comportamentos completamente distintos um do outro, não podendo tratar tais casos da mesma forma. Ou seja, a média que é considerada como um número que representa uma série de valores não pode, por si mesma, destacar o grau de homogeneidade ou de heterogeneidade que há entre eles.
+As medidas de dispersão, ou de variabilidade estatística, servem para quantificar o quão dispersos estão os valores de uma distribuição em relação à sua média ou valor esperado. Amostras podem apresentar valores aglomerados ao redor da média ou amplamente espalhados. O fato de os valores apresentarem maior ou menor variância altera a forma como o conjunto de dados deve ser analisado e interpretado. Distintas amostras com a mesma média podem exibir comportamentos de dispersão completamente diferentes, exigindo abordagens estatísticas específicas. Dessa forma, a média — embora seja o valor central representativo — não consegue, isoladamente, descrever o grau de homogeneidade ou heterogeneidade do conjunto.
 
-Um exemplo prático disso são os dados coletados através dos resultados de uma prova em diferentes turmas. Supomos que a média geral das notas da prova, em ambas as turmas, tenha sido nota 5, porém, na primeira sala houveram tanto alunos que tiraram 10, como alunos que tiraram 0. Enquanto isso, na segunda turma, as notas variam apenas entre 6 e 4. Se o professor olhar unicamente para a média e usá-la como dado para futuras alterações em sua metodologia, tal alteração não será efetiva. Isso se dá pelo fato de que as turmas sofreram de diferentes variações de valores, o que implica em diferentes extremos de desempenho. Sendo assim, uma forma de se analisar a situação seria, por exemplo, levar em conta a primeira turma, com uma variação entre 0 e 10, e dar a devida ajuda e mentoria aos alunos que tiraram 0, enquanto incentiva os alunos que tiraram 10. Enquanto isso, na segunda turma, o fato da variação estar entre 4 e 6 poderia implicar em, por exemplo, erros dentro da própria prova, como a existência de questões exageradamente difíceis, longas ou com conteúdo não passado.
+Um exemplo prático é a análise do desempenho de diferentes turmas em uma prova. Suponha que a média geral das notas, em duas turmas distintas, tenha sido 5. Na primeira turma, houve alunos que tiraram 10 e alunos que tiraram 0. Na segunda turma, as notas concentraram-se entre 4 e 6. Se o professor observar unicamente a média para planejar alterações metodológicas, a estratégia será falha, pois as turmas possuem extremos de desempenho muito distintos. Uma análise mais aprofundada, considerando a dispersão, permitiria ações direcionadas: na primeira turma, a alta variação sugere a necessidade de reforço aos alunos com nota 0 e desafios extras aos que obtiveram 10; já na segunda turma, a baixa variação, concentrada em um nível mediano, pode indicar problemas na elaboração da prova em si, como questões demasiadamente longas ou fora do conteúdo abordado.
 
 Em um âmbito matemático, é possível analisar, por exemplo, os conjuntos de valores a seguir:
 
@@ -30,13 +30,13 @@ Ao calcularmos a mesma média aritmética desses conjuntos:
     \bar{c} = \frac{\sum c_i}{n} = \frac{300}{5} = 60
 \end{equation}
 
-Verificamos que os três conjuntos apresentam a mesma média aritmética: 60. Chegamos à conclusão que o conjunto A é mais homogêneo que os conjuntos B e C, visto que todos os valores são iguais à média. O conjunto B, por sua vez, é mais homogêneo que o conjunto C, pois há menor diversificação entre cada um de seus valores e a média representativa. Logo, o conjunto A apresenta dispersão nula, e o conjunto B apresenta uma dispersão menor que C.
+Verifica-se que os três conjuntos apresentam a mesma média aritmética (60). No entanto, conclui-se que o conjunto A é mais homogêneo que B e C, visto que todos os seus valores coincidem com a média (dispersão nula). O conjunto B é mais homogêneo que C, pois possui menor desvio em relação ao centro (dispersão moderada). O conjunto C, por fim, apresenta alta heterogeneidade (alta dispersão).
 
-Dentre as medidas de dispersão, é muito comum a utilização da Variância e do Desvio padrão.
+Para formalizar e quantificar essa diferença, as medidas de dispersão mais utilizadas são a Variância e o Desvio Padrão.
 
 
 \section{Variância}
-A variância, também conhecida como Desvio Quadrático Médio, mede a dispersão dos dados em torno de sua média, levando em consideração a totalidade dos valores da variável em estudo, o que a torna um índice de variabilidade bastante estável. A variância é representada por s2 e definida como sendo a média dos quadrados dos desvios em relação à média aritmética.
+A variância, ou desvio quadrático médio, mensura a dispersão dos dados em torno de sua média. Por levar em consideração a totalidade dos valores da variável em estudo, constitui um índice de variabilidade bastante estável. A variância amostral é representada por \(s^2\) e define-se como a média dos quadrados dos desvios de cada elemento em relação à média aritmética do conjunto.
 
 Sua fórmula é representada por:
 
@@ -53,13 +53,12 @@ Podendo, também, ser destrinchada em:
     \label{eq:variancia_expandida}
 \end{equation}
 
-Essa fórmula consiste, basicamente, em somar a distância de cada amostra em relação à média geral, explicando, assim, o termo: \((x_1 - \bar{x}) + ... + (x_i - \bar{x})\). Logo depois, é divido pela quantidade de termos, fazendo-se assim a média dos afastamentos:  \(\frac{(x_1 - \bar{x}) + ... + (x_i - \bar{x})}{n-1}\). Porém, feito desse jeito, valores individuais que forem menores que a média geral, caso subtraidos a essa média, eles ficarão negativos, o que criaria um cenário onde os valores, no fim se anulariam, a fórmula total chegaria próxima a 0. Para isso, é necessário elevar o resultado das subtrações ao quadrado, para assim todos os valores ficarem positivos: \(\frac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + ... + (x_n - \bar{x})^2}{n - 1}\). E, por fim, para encurtar a fórmula ao máximo, traduzimos a série de somas com uma somatória, que começa do 1 e vai até o n: \(s^2 = \frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n - 1}
-\label{eq:variancia_somatorio}\).
+A intuição por trás dessa fórmula reside em avaliar a distância de cada amostra em relação à média geral. Se apenas somássemos os desvios lineares \((x_i - \bar{x})\), os valores positivos anulariam os negativos (pois, por definição de média, essa soma é igual a zero). Para evitar esse cancelamento e mensurar a magnitude absoluta das distâncias, eleva-se cada termo ao quadrado, garantindo parcelas estritamente não negativas na soma. Em seguida, divide-se a soma total por \(n - 1\) (graus de liberdade em uma amostra não enviesada) para se obter a média dos afastamentos quadráticos. Utilizando a notação compacta de somatório, chega-se à Equação~\ref{eq:variancia_1}.
 
-Com isso, o valor da variância se dá por \(s^2\) em razão à série de elevações ao quadrado que se tem dentro da somatória, porém, se ao final for optado por colocar o restultado dentro de uma raíz quadrada, obteremos o Desvio Padrão.
+O uso do expoente quadrático faz com que a variância resultante \(s^2\) seja expressa em uma unidade de medida elevada ao quadrado (por exemplo, metros quadrados). Caso se deseje retornar a medida de dispersão para a unidade original dos dados, aplica-se a raiz quadrada à variância, obtendo-se assim o Desvio Padrão.
 
-\subsection{Outras fórmulas}
-Em segundo caso, Quando a média é um valor decimal não exato, a fórmula da variância apresentada anteriormente pode se tornar não muito prática, uma vez que entrará no cálculo “n” vezes aumentando os erros de arredondamento que ocorrem. Então, é recomendável utilizar uma expressão alternativa que é obtida através de algumas manipulações algébricas na fórmula anterior:
+\subsection{Fórmula Alternativa (ou de Trabalho)}
+Quando a média é um valor decimal infinito ou não exato, aplicar a fórmula da variância que envolve subtrair a média iterativamente de todos os pontos de dados (que exige subtrair e elevar ao quadrado $n$ vezes) pode agravar os erros numéricos de arredondamento. Nesses casos, costuma-se usar uma expressão algébrica equivalente, conhecida como "fórmula de trabalho" ou alternativa, para contornar perdas de precisão:
 
 \begin{equation}
     s^2 = \frac{1}{n-1}[(\sum_{i=1}^n (x_i^2) - n(x)^2]
@@ -103,10 +102,10 @@ Além disso, existe, também, a fórmula de cálculo, onde simplifica o processo
     \[s^2 = 29100 - 170^2 = 29100 - 28900 = 200cm^2\]
 \end{enumerate}
 
-\subsection{Variância amostral e populacional}
-O conceito de variância também pode ser usado para descrever um conjunto de observações. Ela é separada em dois tipos: variância da amostra e variância da população.
+\subsection{Variância Amostral vs. Populacional}
+A variância difere sutilmente em sua formulação caso os dados representem a totalidade de uma população ou apenas uma amostra extraída dela.
 
-A variância populacional indica como os pontos de dados de uma população como um todo estão dispersos. Já a variância amostral é usada para calcular a variabilidade em uma determinada amostra. Uma amostra é um conjunto de observações extraídas de uma população e que a representam completamente.
+A variância populacional mensura a dispersão quando se tem acesso a todos os elementos da população alvo. Por outro lado, a variância amostral é usada quando se trabalha apenas com um subconjunto (amostra) da população, e busca estimar a dispersabilidade do grupo maior.
 
 \begin{equation}
     \quad\mbox{Amostral:}\quad
@@ -119,14 +118,12 @@ A variância populacional indica como os pontos de dados de uma população como
     \label{eq:variancia_populacional}
 \end{equation}
 
-Ambas se diferenciam pela letra grega Sigma (\(\sigma\)) e pela letra s. Além, também, da diferenciação através da divisão divisão, onde em um é com n-1, representando o número de elementos da amostra, e outro é com N apenas, representando o número total de elementos.
+A notação adota \(\sigma^2\) para a variância populacional e \(s^2\) para a amostral. Outra diferença essencial recai no denominador: a variância populacional é dividida por \(N\) (tamanho total da população), enquanto a amostral utiliza a correção de Bessel dividindo por \(n - 1\) para fornecer uma estimativa imparcial.
 
 \subsection{Variância da amostra: agrupada e não agrupada}
-Como os dados podem ser de dois tipos, agrupados e não agrupados, existem duas fórmulas disponíveis para calcular a variância da amostra.
+Dependendo se os dados se apresentam de forma bruta ou tabulada em categorias de frequência, a variância amostral pode ser calculada com expressões levemente distintas.
 
-Como exemplo, suponha que um conjunto de dados seja dado como 3, 21, 98, 17 e 9. A média (29,6) do conjunto de dados é determinada. A média é subtraída de cada ponto de dados e a soma dos quadrados dos valores resultantes é calculada. Isso resulta em 6043,2. Para obter a variância da amostra, esse número é dividido por um a menos que o número total de observações. Assim, a variância da amostra é 1510,8.
-
-Os dados, quando estão em formato bruto e desorganizado, são conhecidos como dados não agrupados. Já os dados agrupados são classificados em categorias ou tabelas. As fórmulas de variância amostral para ambos os tipos de dados são dadas de maneiras diferentes:
+Quando os dados se apresentam em seu formato natural bruto, eles são chamados de dados não agrupados. (Exemplo: ao analisar os valores 3, 21, 98, 17 e 9, com média 29,6, somam-se as diferenças ao quadrado e divide-se por $n-1 = 4$, chegando a 1510,8). Por outro lado, os dados agrupados já vêm organizados em categorias ou tabelas de frequências. As fórmulas de variância amostral para os dois formatos são:
 
 % Requires: \usepackage{amsmath}
 \begin{equation}
@@ -162,31 +159,34 @@ Esse algoritmo incremental é muito menos propenso à perda de precisão decorre
 
 
 
+Para viabilizar a análise gráfica da variância amostral em larga escala e compará-la com o valor teórico esperado, foi elaborado também um script complementar focado na simulação vetorial com \texttt{numpy}:
+\input{codes/variance-plot-py.tex}
+
 \section{Desvio Padrão}
-Em comparação à variância, é a medida de dispersão geralmente mais empregada, pois leva em consideração a totalidade dos valores da variável em estudo. O desvio padrão é uma medida de dispersão onde também se faz uso da média geral, medindo a variação dos valores ao redor dela. O valor mínimo do desvio padrão é 0, indicando que não há variabilidade, ou seja, que todos os valores são iguais à média. O símbolo para o desvio padrão em um conjunto de dados observados é s, e a fórmula para obter o desvio padrão é dada pela fórmula da variância, porém, implementada dentro de uma raz quadrada, tendo em visto que a variância eleva seus valores à 2:
+Em comparação à variância, o desvio padrão é a medida de dispersão mais empregada, pois compartilha da vantagem de analisar todos os valores, porém retornando à mesma escala original dos dados aferidos. Ele avalia a média das variações ao redor da média geral. O seu valor mínimo é 0, o que denota ausência total de variabilidade. O desvio padrão amostral é expresso pela letra \(s\) e é calculado extraindo-se a raiz quadrada da variância:
 
 \begin{equation}
     s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}
     \label{eq:desvio_padrao}
 \end{equation}
 
-\subsection{Propriedades de Desvio Padrão}
-•Ao adicionarmos ou subtrairmos uma constante a todos os valores de
-uma variável, o desvio padrão26 não se altera.
+\subsection{Propriedades do Desvio Padrão}
+\begin{itemize}
+    \item Ao somar ou subtrair uma constante de todos os valores de uma variável, o desvio padrão não sofre alteração. O formato da distribuição se desloca, mas a dispersão permanece.
+    \item Ao multiplicar ou dividir os valores de uma variável por uma constante (diferente de zero), o desvio padrão fica multiplicado (ou dividido) de forma proporcional pela mesma constante absoluta.
 
-• Ao multiplicarmos ou dividirmos todos os valores de uma variável por uma
-constante (diferente de zero), o desvio padrão fica multiplicado (ou dividido) por essa constante.
-
-• Tal como a variância altera sua fórmula quando os dados estão agrupados, o mesmo é feito dentro do desvio padrão:
+    \item Se os dados estiverem agrupados em frequências, a equação algébrica de cálculo do desvio padrão também acompanha as ponderações $f_i$, utilizando a raiz da variância agrupada:
 \(s = \sqrt{\frac{\sum f_i x_i^2}{n} - {(\frac{\sum f_i x_i}{n})^2}}\)
+\end{itemize}
 
-\subsection{Coeficiente de variação}
-O desvio padrão é uma medida limitada se utilizada isoladamente. Por exemplo, um desvio padrão de 2 unidades pode ser considerado pequeno para uma série de valores cujo valor médio é 200; no entanto, se a média for igual a 20, o mesmo não pode ser dito.
-Quando desejamos comparar duas ou mais unidades relativamente à
-sua dispersão ou variabilidade, o desvio padrão não é a medida mais indicada, visto que ele se encontra na mesma unidade dos dados.
+\subsection{Coeficiente de Variação}
+O desvio padrão pode apresentar limitações quando interpretado isoladamente, por ser uma grandeza absoluta. Por exemplo, um desvio padrão de $2$ unidades é considerado insignificante se a média for $200$; no entanto, esse mesmo valor de dispersão representa uma variação significativa caso a média do conjunto seja igual a $10$. Adicionalmente, quando deseja-se comparar a dispersão de variáveis distintas — eventualmente expressas em unidades de medidas diferentes — o desvio padrão não se mostra adequado.
 
-Assim, contornamos este problema caracterizando a dispersão em termos relativos ao seu valor médio. Essa medida é denominada de coeficiente de variação de Pearson. O coeficiente de variação de pearson é a razão entre o desvio padrão e a média referentes aos dados de uma mesma série.
+Para superar essa barreira, emprega-se o Coeficiente de Variação (CV) de Pearson, que caracteriza a dispersão em termos relativos à média. Essa métrica adimensional é a razão entre o desvio padrão amostral $s$ e o valor da média $\bar{x}$:
 
-O coeficiente de variação de pearson é a razão entre o desvio padrão e a média referentes aos dados de uma mesma série.
+\begin{equation}
+    CV = \frac{s}{\bar{x}}
+    \label{eq:coeficiente_variacao}
+\end{equation}
 
-\[CV = \frac{s}{x}\]
+Em análises estatísticas, esse índice percentual simplifica a comparação direta de heterogeneidade entre conjuntos distintos, normalizando o desvio e desvinculando a métrica das unidades originais de estudo.
